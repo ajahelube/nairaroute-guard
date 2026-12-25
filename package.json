@@ -1,0 +1,11 @@
+{
+  "name": "nairaroute-guard",
+  "version": "0.1.0",
+  "description": "Compare USDC-to-naira cash-out routes by net naira, run a pre-send safety check, and prove the payment on Stellar testnet.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

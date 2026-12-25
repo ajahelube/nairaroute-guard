@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NairaRoute Guard — cash out USDC on Stellar without the surprises</title>
+<meta name="description" content="Compare USDC-to-naira routes by net naira received, run a pre-send safety check, and prove the payment on Stellar testnet with a verifiable receipt.">
+<link rel="stylesheet" href="src/styles.css">
+<script type="importmap">
+{ "imports": { "@stellar/stellar-sdk": "https://esm.sh/@stellar/stellar-sdk@17.5.0" } }
+</script>
+</head>
+<body>
+<header>
+  <div class="brand">🛡️ NairaRoute Guard</div>
+  <div class="tag">Built for Stellar Hacks: Full Orbit · Testnet demo — no real funds</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>The headline rate is not what lands in your bank.</h1>
+    <p>Nigerian freelancers and creators get paid in stablecoins, then lose money to hidden fees, expired quotes, wrong memos and P2P scams. NairaRoute Guard compares routes by <strong>net naira received</strong>, checks the risky details before you send, and anchors the payment to a verifiable Stellar receipt.</p>
+  </section>
+
+  <section class="card">
+    <h2>1 · Compare routes by net naira</h2>
+    <label>Amount to cash out (USDC)
+      <input id="amount" type="number" min="1" step="any" value="100">
+    </label>
+    <p class="note">Rates below are editable examples, not live quotes. Paste the rate each provider is actually offering you — the maths exposes what fees do to it.</p>
+    <div class="tablewrap"><table id="routes">
+      <thead><tr><th>Route</th><th>Rate ₦/$</th><th>Fee %</th><th>Fixed $</th><th>Net ₦ you receive</th><th>Effective rate</th><th>Fees cost you</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p id="verdict" class="verdict"></p>
+  </section>
+
+  <section class="card">
+    <h2>2 · Pre-send safety check</h2>
+    <div id="checks"></div>
+    <div class="meter"><div id="meterFill"></div></div>
+    <p id="score" class="verdict"></p>
+  </section>
+
+  <section class="card">
+    <h2>3 · Prove it on Stellar testnet</h2>
+    <p>Creates two throwaway testnet accounts in your browser, funds them with Friendbot, and sends a 1 XLM payment carrying your receipt ID as the memo. Secret keys never leave this page and are never stored. <strong>Never paste a mainnet secret key anywhere — this app does not ask for one.</strong></p>
+    <button id="demoBtn">Run testnet payment proof</button>
+    <pre id="demoOut" aria-live="polite">Not run yet.</pre>
+  </section>
+
+  <section class="card">
+    <h2>Check any Stellar account</h2>
+    <label>Public key (starts with G)
+      <input id="lookupKey" type="text" placeholder="G..." autocomplete="off">
+    </label>
+    <button id="lookupBtn">Look up on testnet Horizon</button>
+    <pre id="lookupOut" aria-live="polite"></pre>
+  </section>
+
+  <section class="card">
+    <h2>Your receipt</h2>
+    <pre id="receipt">Complete steps 1–3 and your shareable receipt appears here.</pre>
+    <button id="copyBtn">Copy receipt</button>
+  </section>
+</main>
+
+<footer>Open source · Stellar testnet only in this demo · Rates are user-entered examples, not financial advice.</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
